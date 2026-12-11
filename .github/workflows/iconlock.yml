@@ -12,10 +12,15 @@ on:
                 default: ""
                 required: false
                 type: string
+            runner:
+                description: "Runner label"
+                default: "macos-latest"
+                required: false
+                type: string
 
 jobs:
     inject:
-        runs-on: macos-latest
+        runs-on: ${{ inputs.runner }}
         steps:
             - uses: actions/checkout@v4
 
